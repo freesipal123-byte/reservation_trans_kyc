@@ -1,0 +1,488 @@
+/* ============================================================
+   머더미스터리 예약 — 공통 스타일 (다크 미스터리 테마)
+   ============================================================ */
+
+:root {
+  --bg: #0f0e17;          /* 거의 검정 배경 */
+  --surface: #1a1825;     /* 카드 배경 */
+  --surface-2: #221f30;   /* 보조 표면 */
+  --accent: #e63946;      /* 피의 빨강 */
+  --accent-2: #ffd60a;    /* 단서 노랑 */
+  --text: #e7e7e9;        /* 본문 텍스트 */
+  --text-muted: #9999a3;  /* 보조 텍스트 */
+  --border: #2a2738;      /* 경계선 */
+  --radius: 14px;
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+  --serif: 'Nanum Myeongjo', serif;
+  --sans: 'Noto Sans KR', 'Pretendard', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(1200px 620px at 50% -12%, #1c1733 0%, rgba(15, 14, 23, 0) 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+main.container { flex: 1; }
+
+/* ===== 헤더 ===== */
+.site-header {
+  text-align: center;
+  padding: 44px 0 26px;
+  border-bottom: 1px solid var(--border);
+}
+.site-title {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  letter-spacing: 2px;
+  margin: 0;
+}
+.site-subtitle {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+
+/* ===== 게임 카드 그리드 (모바일 2 → 태블릿 3 → PC 4) ===== */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 28px 0 64px;
+}
+@media (min-width: 600px) {
+  .game-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+@media (min-width: 960px) {
+  .game-grid { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.card-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #2a2640, #15131f);
+}
+.card-image::after {
+  /* 이미지 로드 실패 시 보이는 placeholder 아이콘 */
+  content: "🎭";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  opacity: .35;
+  z-index: 0;
+}
+.card-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px 16px;
+}
+.card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ===== 태그 pill (파스텔) ===== */
+.tag {
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #2b2b32;
+  white-space: nowrap;
+}
+.tag-0 { background: #ffd6e0; } /* 분홍 */
+.tag-1 { background: #d6f5d6; } /* 연두 */
+.tag-2 { background: #cfe8ff; } /* 하늘 */
+.tag-3 { background: #fff3c4; } /* 노랑 */
+.tag-4 { background: #e4d6ff; } /* 보라 */
+
+/* ===== 상태 표시 (로딩/에러/빈 상태) ===== */
+.state {
+  text-align: center;
+  padding: 64px 16px;
+  color: var(--text-muted);
+  font-size: .95rem;
+}
+.state.error { color: #ffb3ba; }
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  vertical-align: -3px;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== 푸터 ===== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+/* ============================================================
+   상세 + 예약 페이지
+   ============================================================ */
+
+/* 컴팩트 헤더 + 뒤로가기 */
+.site-header.compact {
+  text-align: left;
+  padding: 18px 0;
+}
+.back-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: .9rem;
+}
+.back-link:hover { color: var(--text); }
+
+/* 2단 레이아웃 (모바일 1단 → 데스크톱 좌측 정보 + 우측 예약) */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: 26px 0 64px;
+}
+@media (min-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 360px 1fr;
+    align-items: start;
+  }
+}
+
+.game-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(135deg, #2a2640, #15131f);
+}
+.game-image::after {
+  content: "🎭";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  opacity: .35;
+}
+.game-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.game-title {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  line-height: 1.35;
+  margin: 16px 0 10px;
+}
+.game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: .9rem;
+  margin-bottom: 10px;
+}
+.game-desc {
+  margin-top: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+/* 예약 패널 */
+.booking {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.section-heading {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  margin: 0 0 12px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 14px;
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+.legend .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.legend .dot.available { background: #9be29b; }
+.legend .dot.booked { background: #e85d6a; }
+.legend .dot.blocked { background: #4a4754; }
+.booking-hint {
+  margin: 14px 0 0;
+  font-size: .82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ===== FullCalendar 다크 테마 오버라이드 ===== */
+#calendar {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--surface);
+  --fc-neutral-bg-color: var(--surface-2);
+  --fc-today-bg-color: rgba(230, 57, 70, 0.10);
+  --fc-button-bg-color: var(--surface-2);
+  --fc-button-border-color: var(--border);
+  --fc-button-hover-bg-color: #2c2940;
+  --fc-button-hover-border-color: var(--border);
+  --fc-button-active-bg-color: var(--accent);
+  --fc-button-active-border-color: var(--accent);
+  --fc-button-text-color: var(--text);
+  color: var(--text);
+  font-family: var(--sans);
+}
+#calendar .fc-toolbar.fc-header-toolbar { margin-bottom: 12px; }
+#calendar .fc-toolbar-title {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--text);
+}
+#calendar .fc-col-header-cell-cushion,
+#calendar .fc-daygrid-day-number {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 4px 6px;
+  font-size: .8rem;
+}
+#calendar .fc-day-today .fc-daygrid-day-number { color: var(--accent-2); font-weight: 700; }
+#calendar .fc-daygrid-day-frame { min-height: 76px; }
+#calendar .fc-daygrid-day-events { display: none; } /* 이벤트 미사용 */
+#calendar .fc-day-disabled { background: rgba(0, 0, 0, 0.28); }
+#calendar .fc-button { text-transform: none; font-weight: 600; box-shadow: none; }
+#calendar .fc-button-primary:focus { box-shadow: none; }
+
+/* ===== 슬롯 pill ===== */
+.slot-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 4px 5px;
+}
+.slot-pill {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #13121a;
+}
+.slot-pill.loading {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: default;
+}
+.slot-pill.available { background: #9be29b; color: #103319; }
+.slot-pill.available:hover { background: #b6ecb6; }
+.slot-pill.booked { background: #e85d6a; color: #3a0d11; cursor: not-allowed; }
+.slot-pill.blocked { background: #4a4754; color: #9b99a4; cursor: not-allowed; }
+.slot-pill.past {
+  background: transparent;
+  border-color: var(--border);
+  color: #5b5966;
+  cursor: not-allowed;
+}
+
+/* ===== 모달 ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 4, 10, 0.72);
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--text); }
+.modal h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  margin: 0 0 6px;
+}
+.modal-slot {
+  color: var(--accent-2);
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+.field-label {
+  display: block;
+  font-size: .85rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.text-input {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 1rem;
+  font-family: var(--sans);
+}
+.text-input:focus { outline: none; border-color: var(--accent); }
+.modal-error {
+  color: #ffb3ba;
+  font-size: .85rem;
+  margin: 10px 0 0;
+}
+.btn-primary {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.btn-primary:hover { background: #cf2d3b; }
+.btn-primary:disabled { opacity: .6; cursor: default; }
+
+/* ===== 토스트 ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(12px);
+  z-index: 1100;
+  max-width: 90vw;
+  padding: 13px 18px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-2);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: .92rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.success { border-left-color: #48c774; }
+.toast.error { border-left-color: var(--accent); }

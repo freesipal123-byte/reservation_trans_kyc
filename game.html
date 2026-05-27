@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시나리오 예약 — 머더미스터리</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- FullCalendar (CDN, 전역 번들) -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header compact">
+    <div class="container">
+      <a class="back-link" href="index.html">← 목록으로</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="detail-state" class="state" hidden></div>
+
+    <div id="detail" class="detail-layout" hidden>
+      <!-- 좌측: 게임 정보 -->
+      <aside class="game-info">
+        <div class="game-image">
+          <img id="game-img" alt="" onerror="this.style.display='none'" />
+        </div>
+        <h1 id="game-title" class="game-title"></h1>
+        <div id="game-meta" class="game-meta"></div>
+        <div id="game-tags" class="card-tags"></div>
+        <p id="game-desc" class="game-desc"></p>
+      </aside>
+
+      <!-- 우측: 캘린더 + 예약 -->
+      <section class="booking">
+        <h2 class="section-heading">예약하기</h2>
+        <div class="legend">
+          <span><span class="dot available"></span>예약 가능</span>
+          <span><span class="dot booked"></span>예약됨</span>
+          <span><span class="dot blocked"></span>예약 불가</span>
+        </div>
+        <div id="calendar"></div>
+        <p class="booking-hint">날짜의 <strong>오전/오후/저녁</strong> 슬롯을 눌러 예약하세요. (오전 10:00 · 오후 14:00 · 저녁 19:00 시작)</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 예약 모달 -->
+  <div id="modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" type="button" aria-label="닫기">✕</button>
+      <h3 id="modal-title">예약하기</h3>
+      <p class="modal-slot" id="modal-slot"></p>
+      <label class="field-label" for="nickname">닉네임</label>
+      <input id="nickname" class="text-input" type="text" maxlength="20" autocomplete="off" placeholder="닉네임 (1~20자)" />
+      <p class="modal-error" id="modal-error" hidden></p>
+      <button class="btn-primary" id="reserve-btn" type="button">예약하기</button>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

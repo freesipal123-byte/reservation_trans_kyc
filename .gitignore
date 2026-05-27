@@ -1,0 +1,12 @@
+# OS / 에디터 잡파일
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# 로컬 의존성 (정적 사이트라 보통 없음)
+node_modules/
+
+# 주의: js/config.js 는 public(앱스크립트 URL은 비밀이 아님)이므로 무시하지 않는다.
